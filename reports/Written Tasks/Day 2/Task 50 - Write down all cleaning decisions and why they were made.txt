@@ -1,0 +1,26 @@
+1. Converted column 'created_at' to pandas datetime type
+Reason: easier for calculation and comparison
+
+
+2. Filled sentiment_score missing values with the median of the column
+Reason: missing values are bad for prediction, and the median was preferred over the because data are right-skewed.
+
+
+3. Added column "sentiment_score_missing" to input features
+Reason: indicator, missingness is not silently hidden.
+
+
+4. Filled attachment_count missing values with the median of the column
+Reason: same as point number 2
+
+
+5. Trimmed leading and trailing spaces from categorical fields
+Reason: conserves the same meaning for the same categories
+
+
+6. Dropped column "ticket_id" from input features
+Reason: identifier, not a predictive signal. Retained only for data integrity checks.
+
+
+7. Dropped columns that are not available at the ticket creation
+Reason: they are assigned after the prediction point.

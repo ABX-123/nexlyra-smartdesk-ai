@@ -6,14 +6,14 @@ This project is a small AI/ML decision-support prototype for a software engineer
 
 ## Build Instructions
 
-Since the project is incomplete, the only runnable file is the Exploratory Data Analysis notebook, to run it:
+Since the project is incomplete, the only runnable files are the Exploratory Data Analysis and Cleaning notebooks, to run them:
 ```
 git clone https://github.com/ABX-123/nexlyra-smartdesk-ai.git
 cd nexlyra-smartdesk-ai
 cd notebooks
 python -m jupyterlab
 ```
-then open EDA.ipynb using jupyter lab.
+then open `EDA.ipynb` or `cleaning.ipynb` accordingly.
 
 ## Project Structure
 

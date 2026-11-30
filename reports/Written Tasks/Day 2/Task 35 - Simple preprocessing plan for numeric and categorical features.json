@@ -1,0 +1,14 @@
+PREPROCESSING_PLAN = {
+    "numeric": {
+        "columns": num_cols,
+        "imputer":   "median",          # robust to skew/outliers in ticket data
+        "scaler":    "StandardScaler",  # or RobustScaler if heavy outliers
+        "reason":    "ticket metrics vary in scale; linear/kNN/SVM need comparable ranges",
+    },
+    "categorical": {
+        "columns": cat_cols,
+        "imputer":   "most_frequent",   # or constant "__missing__"
+        "encoder":   "OneHotEncoder(handle_unknown='ignore')",
+        "reason":    "nominal categories, no natural order"
+    }
+}
