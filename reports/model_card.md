@@ -57,47 +57,50 @@ to a future version)
 | Numeric | MedianImputer | StandardScaler |
 | Categorical | MostFrequentImputer | OneHotEncoder |
 
-No class weighting. No resampling. No feature selection.
+No class weighting (for input features). No resampling. No feature selection.
+
+---
+
+## Hyperparameters
+
+-C which is (1/regularization factor) is `10`
+
+-Max Iterations are `3000`
+
+-Target Class Weight is `balanced`
 
 ---
 
 ## Performance
 
+For a threshold of 0.4, here are the metrics:
+
 | Metric | Value |
 |---|---|
-| Accuracy | 0.657 |
-| Precision | 0.561 |
-| Recall | 0.253 |
-| F1-Score | 0.349 |
-| ROC-AUC | 0.665 |
+| Accuracy | 0.53 |
+| Precision | 0.43 |
+| Recall | 0.85 |
+| F1-Score | 0.57 |
+| ROC-AUC | 0.66 |
+| AUC-PR | 0.50 |
 
-A model that always predicts "no breach" would score 63.7% accuracy.
-This model scores 65.7%. The gain over the trivial baseline is 2
-percentage points.
+A model that always predicts "no breach" would score around 63.7% accuracy.
+This model scores 53%. It is below the trivial baseline.
 
 ---
 
 ## Known Limitations
 
-1. **Barely above baseline.** Accuracy of 0.657 vs. a 63.7% trivial
-   baseline means the model adds very little signal. ROC-AUC of 0.665
+1. **Low important metrics.** Accuracy of 0.53 vs. a 63.7% trivial,
+   and a precision of 0.43 require a high priority fix. ROC-AUC of 0.665
    confirms only modest discriminative power.
 
-2. **Very low recall (0.253).** The model catches roughly 25 out of
-   every 100 actual breaches and misses 75. For an early-warning
-   system, this miss rate is unacceptable.
-
-3. **No hyperparameter tuning.** Default C=1.0 and L2 penalty used
-   as-is (for the sake of comparing to other models). A grid search 
-   over C and penalty is the lowest-effort improvement available.
-
-4. **No class imbalance handling.** With a 36.3% positive rate,
-   `class_weight='balanced'` is a one-line change that could improve
-   recall meaningfully.
-
-5. **No feature selection.** All 23 creation-time features are fed in
+2. **No feature selection.** All 23 creation-time features are fed in
    as-is. Some may be redundant or noisy.
 
-6. **subject and description excluded.** These fields likely contain
+3. **subject and description excluded.** These fields likely contain
    strong predictive signal. A future version with a text pipeline
    could close much of the performance gap.
+
+4. **synthesized data.** The model is only trained and tested
+   on synthesized data, that do not reflect any real-world data.
