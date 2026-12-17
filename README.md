@@ -6,24 +6,24 @@ This project is a small AI/ML decision-support prototype for a software engineer
 
 ## Build Instructions
 
-Since the project is incomplete, the only runnable files are the Exploratory Data Analysis, Cleaning and training notebooks, to run them:
+Since the project is incomplete, the only runnable files are the notebook files (Exploratory Data Analysis, cleaning, training and evaluation), to run them:
 ```
 git clone https://github.com/ABX-123/nexlyra-smartdesk-ai.git
 cd nexlyra-smartdesk-ai
 cd notebooks
 python -m jupyterlab
 ```
-then open `EDA.ipynb`, `cleaning.ipynb` or `training.ipynb` accordingly.
+then open `EDA.ipynb`, `cleaning.ipynb`, `training.ipynb` or `evaluation.ipynb` accordingly.
 
 ## Project Structure
 
-Regarding other files, this is how they are structured
+Here are the project structure details
 ```
 smartdesk-ai/
   data/                 (original CSV file, derived data file)
-  models/				(saved pipeline of the candidate model)
-  notebooks/            (EDA, cleaning, training)
-  reports/              (data dictionary, summary, Written Tasks (explain, compare, draw, ...))
+  models/		(saved pipeline and improved pipeline of the candidate model)
+  notebooks/            (EDA, cleaning, training, evaluation)
+  reports/              (data dictionary, summary, model card, written reports, ...)
   screenshots/          (chart screenshots)
   README.md
 ```
