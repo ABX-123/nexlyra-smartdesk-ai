@@ -1,0 +1,7 @@
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+
+#VS code folder
+#(do not ignore for now, it helps debug the streamlit app in vscode)
+#.vscode/
