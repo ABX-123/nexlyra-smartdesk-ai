@@ -29,7 +29,7 @@ python -m streamlit run ./streamlit_app.py
 Here are the project structure details
 ```
 smartdesk-ai/
-  app/                  (streamlit application)
+  app/                  (streamlit application with a helper script)
   data/                 (original CSV file, derived data file)
   models/		(saved pipeline and improved pipeline of the candidate model)
   notebooks/            (EDA, cleaning, training, evaluation)
